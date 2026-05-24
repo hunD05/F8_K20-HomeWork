@@ -1,0 +1,151 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* bai 1 */
+.box {
+  width: 300px;
+  height: 300px;
+  border: 2px solid red;
+  margin: 50px auto;
+  position: relative;
+}
+
+.arrow {
+  position: absolute;
+  font-size: 22px;
+  animation: run 4s linear infinite;
+}
+
+@keyframes run {
+  /* cạnh trên */
+
+  0% {
+    top: 0;
+    left: 0;
+
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  24.9% {
+    top: 0;
+    left: 100%;
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  /*  đổi hướng xuống  */
+
+  25% {
+    top: 0;
+    left: 100%;
+
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  49.9% {
+    top: 100%;
+    left: 100%;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  /*  đổi hướng trái  */
+
+  50% {
+    top: 100%;
+    left: 100%;
+
+    transform: translate(-50%, -50%) rotate(180deg);
+  }
+
+  74.9% {
+    top: 100%;
+    left: 0;
+
+    transform: translate(-50%, -50%) rotate(180deg);
+  }
+
+  /* ===== đổi hướng lên ===== */
+
+  75% {
+    top: 100%;
+    left: 0;
+
+    transform: translate(-50%, -50%) rotate(270deg);
+  }
+
+  99.9% {
+    top: 0;
+    left: 0;
+
+    transform: translate(-50%, -50%) rotate(270deg);
+  }
+
+  100% {
+    top: 0;
+    left: 0;
+
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* bai 2 */
+
+.heart {
+  width: 100px;
+  height: 100px;
+  background: red;
+  position: relative;
+  transform: rotate(-45deg);
+  animation: beat 2s infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  width: 100px;
+  height: 100px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before {
+  top: -50px;
+  left: 0;
+}
+
+.heart::after {
+  top: 0;
+  left: 50px;
+}
+
+@keyframes beat {
+  0% {
+    transform: rotate(-45deg) scale(1);
+  }
+
+  25% {
+    transform: rotate(-45deg) scale(1.1);
+  }
+
+  40% {
+    transform: rotate(-45deg) scale(1);
+  }
+
+  60% {
+    transform: rotate(-45deg) scale(1.15);
+  }
+
+  100% {
+    transform: rotate(-45deg) scale(1);
+  }
+}
